@@ -1,0 +1,14 @@
+apiVersion: policy.sigstore.dev/v1beta1
+kind: ClusterImagePolicy
+metadata: { name: bolt-images-must-be-signed }
+spec:
+  images:
+    - glob: "172.18.*.*:5000/**"
+  authorities:
+    - name: lab-cosign-key
+      key:
+        data: |
+          -----BEGIN PUBLIC KEY-----
+          MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEn0Vde6Lkfq6+RMH+PMmSBoy2HBM7
+          I6mKPgGtHIFZVJ8JvctgRt15vBC0w5If1ctT4fzv+1/EywXthxd3sjGLSQ==
+          -----END PUBLIC KEY-----

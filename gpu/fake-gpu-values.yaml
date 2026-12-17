@@ -1,0 +1,6 @@
+topology:
+  nodePools:
+    rtxpro6000:
+      gpuCount: 2
+      gpuProduct: NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition
+      gpuMemory: 98304

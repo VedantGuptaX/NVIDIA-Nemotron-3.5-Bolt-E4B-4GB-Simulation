@@ -1,0 +1,34 @@
+apiVersion: serving.kserve.io/v1alpha1
+kind: ServingRuntime
+metadata: { name: bolt-triton-cpu, namespace: models }
+spec:
+  supportedModelFormats: [{ name: bolt-gguf, version: "1", autoSelect: true }]
+  protocolVersions: [v2]
+  containers:
+    - name: kserve-container
+      image: ${IMAGE}
+      command: [tritonserver]
+      args: [--model-repository=/opt/model_repo, --model-control-mode=explicit, --load-model=bolt, --http-port=8080, --grpc-port=9000, --metrics-port=8002, --log-verbose=0]
+      ports: [{ containerPort: 8080, name: http1, protocol: TCP }]
+      env: [{ name: BOLT_THREADS, value: "6" }, { name: BOLT_CTX, value: "8192" }]
+---
+apiVersion: serving.kserve.io/v1beta1
+kind: InferenceService
+metadata:
+  name: bolt-cpu
+  namespace: models
+  annotations: { serving.kserve.io/deploymentMode: RawDeployment }
+spec:
+  predictor:
+    serviceAccountName: bolt-sa
+    nodeSelector: { role: gpu }
+    minReplicas: 1
+    maxReplicas: 1
+    model:
+      modelFormat: { name: bolt-gguf }
+      runtime: bolt-triton-cpu
+      storageUri: ${STORAGE_URI}
+      resources:
+        requests: { cpu: "3", memory: 5Gi }
+        limits: { cpu: "6", memory: 8Gi, nvidia.com/gpu: "1" }
+      readinessProbe: { httpGet: { path: /v2/models/bolt/ready, port: 8080 }, initialDelaySeconds: 20, periodSeconds: 10, failureThreshold: 90 }

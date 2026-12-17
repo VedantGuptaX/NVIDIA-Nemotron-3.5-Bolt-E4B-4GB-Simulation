@@ -1,0 +1,367 @@
+[1/3] compiling llama.cpp + packaging layer
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.38kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:24.04
+#2 DONE 1.3s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 386B done
+#4 DONE 0.0s
+
+#5 [llama 1/5] FROM docker.io/library/ubuntu:24.04@sha256:b70dd3c4c01054b2d52f59986b17a9b070612a0a8eee1bc8a8dde885bd120e18
+#5 resolve docker.io/library/ubuntu:24.04@sha256:b70dd3c4c01054b2d52f59986b17a9b070612a0a8eee1bc8a8dde885bd120e18 0.0s done
+#5 DONE 0.0s
+
+#6 [llama 2/5] RUN apt-get update && apt-get install -y --no-install-recommends build-essential cmake git ca-certificates && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 [llama 3/5] RUN git clone --depth 1 --branch b11459 https://github.com/ggml-org/llama.cpp /src
+#7 CACHED
+
+#8 [llama 4/5] WORKDIR /src
+#8 CACHED
+
+#9 [llama 5/5] RUN cmake -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON       -DGGML_AVX512=ON -DGGML_AVX512_VNNI=ON -DGGML_OPENMP=OFF -DBUILD_SHARED_LIBS=OFF -DLLAMA_CURL=OFF       -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_SERVER=ON -DLLAMA_USE_PREBUILT_UI=OFF -DLLAMA_BUILD_UI=OFF       -DCMAKE_EXE_LINKER_FLAGS="-static-libstdc++ -static-libgcc"  && cmake --build build --target llama-server -j4  && strip build/bin/llama-server
+#9 0.147 -- The C compiler identification is GNU 13.3.0
+#9 0.189 -- The CXX compiler identification is GNU 13.3.0
+#9 0.199 -- Detecting C compiler ABI info
+#9 0.257 -- Detecting C compiler ABI info - done
+#9 0.264 -- Check for working C compiler: /usr/bin/cc - skipped
+#9 0.264 -- Detecting C compile features
+#9 0.265 -- Detecting C compile features - done
+#9 0.271 -- Detecting CXX compiler ABI info
+#9 0.331 -- Detecting CXX compiler ABI info - done
+#9 0.339 -- Check for working CXX compiler: /usr/bin/c++ - skipped
+#9 0.339 -- Detecting CXX compile features
+#9 0.339 -- Detecting CXX compile features - done
+#9 0.340 -- llama.cpp version: 0.6.0-dev
+#9 0.340 CMAKE_BUILD_TYPE=Release
+#9 0.342 -- Found Git: /usr/bin/git (found version "2.43.0") 
+#9 0.356 -- The ASM compiler identification is GNU
+#9 0.357 -- Found assembler: /usr/bin/cc
+#9 0.497 -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+#9 0.555 -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+#9 0.556 -- Found Threads: TRUE  
+#9 0.559 -- Warning: ccache not found - consider installing it for faster compilation or disable this warning with GGML_CCACHE=OFF
+#9 0.580 -- CMAKE_SYSTEM_PROCESSOR: x86_64
+#9 0.580 -- GGML_SYSTEM_ARCH: x86
+#9 0.582 -- Including CPU backend
+#9 0.582 -- x86 detected
+#9 0.582 -- Adding CPU backend variant ggml-cpu: -msse4.2;-mf16c;-mfma;-mbmi2;-mavx;-mavx2;-mavx512f;-mavx512cd;-mavx512vl;-mavx512dq;-mavx512bw;-mavx512vnni GGML_SSE42;GGML_F16C;GGML_FMA;GGML_BMI2;GGML_AVX;GGML_AVX2;GGML_AVX512;GGML_AVX512_VNNI
+#9 0.586 -- ggml version: 0.26.0
+#9 0.586 -- ggml commit:  f498f86
+#9 0.596 CMake Warning at vendor/cpp-httplib/CMakeLists.txt:154 (message):
+#9 0.596   OpenSSL not found, HTTPS support disabled
+#9 0.596 
+#9 0.596 
+#9 0.596 -- Could NOT find OpenSSL, try to set the path to OpenSSL root folder in the system variable OPENSSL_ROOT_DIR (missing: OPENSSL_CRYPTO_LIBRARY OPENSSL_INCLUDE_DIR) 
+#9 0.608 -- Generating embedded license file for target: llama-app
+#9 0.613 -- Configuring done (0.5s)
+#9 0.696 -- Generating done (0.1s)
+#9 0.701 -- Build files have been written to: /src/build
+#9 0.754 [  1%] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml.c.o
+#9 0.754 [  1%] Building CXX object vendor/cpp-httplib/CMakeFiles/cpp-httplib.dir/httplib.cpp.o
+#9 0.755 [  1%] Building CXX object vendor/hash/CMakeFiles/vendor-hash.dir/hash.cpp.o
+#9 0.755 [  1%] Building CXX object common/CMakeFiles/llama-common-base.dir/build-info.cpp.o
+#9 0.976 [  1%] Building C object vendor/hash/CMakeFiles/vendor-hash.dir/xxhash/xxhash.c.o
+#9 1.008 [  1%] Linking CXX static library libllama-common-base.a
+#9 1.034 [  1%] Built target llama-common-base
+#9 1.051 [  1%] Provisioning UI assets
+#9 1.059 CMake Warning at /src/scripts/ui-assets.cmake:584 (message):
+#9 1.059   UI: no assets available - building without an embedded UI.  In a
+#9 1.059   disconnected environment, download the pre-built UI from a llama.cpp
+#9 1.059   release at https://github.com/ggml-org/llama.cpp/releases and extract to
+#9 1.059   tools/ui/dist.
+#9 1.059 
+#9 1.059 
+#9 1.060 -- UI: embedded 0 assets
+#9 1.071 [  1%] Built target llama-ui-assets
+#9 1.080 [  2%] Building CXX object vendor/hash/CMakeFiles/vendor-hash.dir/sha1/sha1.c.o
+#9 1.282 [  2%] Building C object vendor/hash/CMakeFiles/vendor-hash.dir/sha256/sha256.c.o
+#9 1.517 [  2%] Building CXX object tools/ui/CMakeFiles/llama-ui.dir/ui.cpp.o
+#9 1.727 [  3%] Linking CXX static library libllama-ui.a
+#9 1.760 [  3%] Built target llama-ui
+#9 1.768 [  3%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml.cpp.o
+#9 2.030 [  3%] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml-alloc.c.o
+#9 2.074 [  5%] Linking CXX static library libvendor-hash.a
+#9 2.127 [  5%] Built target vendor-hash
+#9 2.135 [  6%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-backend.cpp.o
+#9 2.491 [  6%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-backend-meta.cpp.o
+#9 3.516 [  7%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-opt.cpp.o
+#9 3.979 [  7%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-threading.cpp.o
+#9 4.106 [  7%] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml-quants.c.o
+#9 4.755 [  8%] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/gguf.cpp.o
+#9 11.38 [  8%] Linking CXX static library libggml-base.a
+#9 11.41 [  8%] Built target ggml-base
+#9 11.43 [ 10%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ggml-cpu.cpp.o
+#9 11.43 [ 10%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/repack.cpp.o
+#9 11.43 [ 10%] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ggml-cpu.c.o
+#9 12.63 [ 11%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/hbm.cpp.o
+#9 12.65 [ 11%] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/quants.c.o
+#9 12.75 [ 11%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/traits.cpp.o
+#9 13.46 [ 12%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/amx/amx.cpp.o
+#9 14.31 [ 12%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/amx/mmq.cpp.o
+#9 14.58 [ 12%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/tiled/tiled.cpp.o
+#9 15.23 [ 13%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/tiled/tiled-kernel.cpp.o
+#9 17.28 [ 13%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/binary-ops.cpp.o
+#9 20.22 [ 15%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/unary-ops.cpp.o
+#9 20.52 [ 15%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/vec.cpp.o
+#9 21.08 [ 15%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ops.cpp.o
+#9 21.36 [ 16%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/llamafile/sgemm.cpp.o
+#9 23.40 [ 16%] Linking CXX static library libcpp-httplib.a
+#9 23.44 [ 16%] Built target cpp-httplib
+#9 23.45 [ 16%] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/x86/quants.c.o
+#9 23.96 [ 16%] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/x86/repack.cpp.o
+#9 33.11 [ 17%] Linking CXX static library libggml-cpu.a
+#9 33.14 [ 17%] Built target ggml-cpu
+#9 33.15 [ 18%] Building CXX object ggml/src/CMakeFiles/ggml.dir/ggml-backend-dl.cpp.o
+#9 33.15 [ 18%] Building CXX object ggml/src/CMakeFiles/ggml.dir/ggml-backend-reg.cpp.o
+#9 34.45 [ 18%] Linking CXX static library libggml.a
+#9 34.47 [ 18%] Built target ggml
+#9 34.48 [ 18%] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o
+#9 34.49 [ 20%] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o
+#9 34.49 [ 20%] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o
+#9 34.49 [ 20%] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o
+#9 37.68 [ 21%] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o
+#9 37.91 [ 21%] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o
+#9 38.07 [ 21%] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o
+#9 39.19 [ 22%] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o
+#9 41.55 [ 22%] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o
+#9 41.95 [ 22%] Building CXX object src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o
+#9 42.63 [ 24%] Building CXX object src/CMakeFiles/llama.dir/llama.cpp.o
+#9 43.60 [ 24%] Building CXX object src/CMakeFiles/llama.dir/llama-adapter.cpp.o
+#9 44.68 [ 25%] Building CXX object src/CMakeFiles/llama.dir/llama-arch.cpp.o
+#9 46.02 [ 25%] Building CXX object src/CMakeFiles/llama.dir/llama-batch.cpp.o
+#9 46.45 [ 25%] Building CXX object src/CMakeFiles/llama.dir/llama-chat.cpp.o
+#9 47.15 [ 26%] Building CXX object src/CMakeFiles/llama.dir/llama-context.cpp.o
+#9 47.56 [ 26%] Building CXX object src/CMakeFiles/llama.dir/llama-cparams.cpp.o
+#9 47.71 [ 26%] Building CXX object src/CMakeFiles/llama.dir/llama-grammar.cpp.o
+#9 49.03 [ 27%] Building CXX object src/CMakeFiles/llama.dir/llama-graph.cpp.o
+#9 49.95 [ 27%] Building CXX object src/CMakeFiles/llama.dir/llama-hparams.cpp.o
+#9 50.51 [ 29%] Building CXX object src/CMakeFiles/llama.dir/llama-impl.cpp.o
+#9 51.38 [ 29%] Building CXX object src/CMakeFiles/llama.dir/llama-io.cpp.o
+#9 51.67 [ 29%] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache.cpp.o
+#9 53.98 [ 30%] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-iswa.cpp.o
+#9 54.69 [ 30%] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-dsa.cpp.o
+#9 55.68 [ 30%] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-dsa-iswa.cpp.o
+#9 56.31 [ 31%] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-msa.cpp.o
+#9 57.01 [ 31%] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-dsv4.cpp.o
+#9 57.80 [ 32%] Building CXX object src/CMakeFiles/llama.dir/llama-memory.cpp.o
+#9 58.20 [ 32%] Building CXX object src/CMakeFiles/llama.dir/llama-memory-hybrid.cpp.o
+#9 58.55 [ 32%] Building CXX object src/CMakeFiles/llama.dir/llama-memory-hybrid-iswa.cpp.o
+#9 59.75 [ 34%] Building CXX object src/CMakeFiles/llama.dir/llama-memory-hybrid-idx.cpp.o
+#9 60.13 [ 34%] Building CXX object src/CMakeFiles/llama.dir/llama-memory-recurrent.cpp.o
+#9 60.69 [ 34%] Building CXX object src/CMakeFiles/llama.dir/llama-mmap.cpp.o
+#9 61.80 [ 35%] Building CXX object src/CMakeFiles/llama.dir/llama-model-loader.cpp.o
+#9 62.59 [ 35%] Building CXX object src/CMakeFiles/llama.dir/llama-model-saver.cpp.o
+#9 62.60 [ 36%] Building CXX object src/CMakeFiles/llama.dir/llama-model.cpp.o
+#9 63.38 [ 36%] Building CXX object src/CMakeFiles/llama.dir/llama-quant.cpp.o
+#9 64.50 [ 36%] Building CXX object src/CMakeFiles/llama.dir/llama-sampler.cpp.o
+#9 71.17 [ 37%] Building CXX object src/CMakeFiles/llama.dir/llama-vocab.cpp.o
+#9 71.84 [ 37%] Building CXX object src/CMakeFiles/llama.dir/unicode-data.cpp.o
+#9 72.91 [ 37%] Building CXX object src/CMakeFiles/llama.dir/unicode.cpp.o
+#9 81.35 [ 39%] Linking CXX static library libllama.a
+#9 81.42 [ 39%] Built target llama
+#9 81.44 [ 41%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/cohere2moe.cpp.o
+#9 81.44 [ 41%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-audio.cpp.o
+#9 81.44 [ 41%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/parsers.cpp.o
+#9 81.44 [ 41%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd.cpp.o
+#9 83.72 [ 43%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/deepseek.cpp.o
+#9 84.67 [ 43%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-image.cpp.o
+#9 84.71 [ 43%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/functionary-v3-2.cpp.o
+#9 86.60 [ 44%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-helper.cpp.o
+#9 87.80 [ 44%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/gemma4.cpp.o
+#9 88.28 [ 45%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/gigachat-v3.cpp.o
+#9 89.27 [ 45%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/mtmd-helper-gen.cpp.o
+#9 91.51 [ 45%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/gpt-oss.cpp.o
+#9 91.66 [ 45%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/k2-horizon.cpp.o
+#9 92.70 [ 45%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/clip.cpp.o
+#9 95.25 [ 46%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/kimi-k2.cpp.o
+#9 95.85 [ 46%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/kimi-k3.cpp.o
+#9 98.60 [ 48%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/ling3.cpp.o
+#9 99.48 [ 48%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/lfm2.cpp.o
+#9 102.6 [ 48%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/llm-jp-harmony.cpp.o
+#9 103.1 [ 49%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/minicpm5.cpp.o
+#9 104.4 [ 50%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/cogvlm.cpp.o
+#9 105.6 [ 50%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/conformer.cpp.o
+#9 106.0 [ 50%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/minimax-m3.cpp.o
+#9 106.7 [ 50%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/ministral3.cpp.o
+#9 107.2 [ 51%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/deepseek4v.cpp.o
+#9 107.5 [ 51%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/dots3note.cpp.o
+#9 108.3 [ 51%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/dotsocr.cpp.o
+#9 108.8 [ 53%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/exaone4_5.cpp.o
+#9 109.4 [ 53%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/gemma4a.cpp.o
+#9 109.9 [ 53%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/gemma4v.cpp.o
+#9 110.2 [ 54%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/muse-glimmer.cpp.o
+#9 110.3 [ 54%] Building CXX object common/CMakeFiles/llama-common.dir/parsers/qwen3-coder.cpp.o
+#9 110.7 [ 55%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/gemma4ua.cpp.o
+#9 111.1 [ 55%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/gemma4uv.cpp.o
+#9 111.8 [ 56%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/glm4v.cpp.o
+#9 112.2 [ 56%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/granite-speech.cpp.o
+#9 113.2 [ 56%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/granite4-vision.cpp.o
+#9 113.8 [ 58%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/hunyuanvl.cpp.o
+#9 114.1 [ 59%] Building CXX object common/CMakeFiles/llama-common.dir/arg.cpp.o
+#9 114.2 [ 59%] Building CXX object common/CMakeFiles/llama-common.dir/chat-auto-parser-generator.cpp.o
+#9 114.8 [ 59%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/internvl.cpp.o
+#9 114.9 [ 59%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/kimivl.cpp.o
+#9 115.8 [ 60%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/kimik25.cpp.o
+#9 116.0 [ 60%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/nemotron-v2-vl.cpp.o
+#9 116.9 [ 62%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/muse-glimmer.cpp.o
+#9 117.1 [ 62%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/llama4.cpp.o
+#9 118.0 [ 62%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/llava.cpp.o
+#9 118.1 [ 62%] Building CXX object common/CMakeFiles/llama-common.dir/chat-auto-parser-helpers.cpp.o
+#9 118.3 [ 63%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/minicpmv.cpp.o
+#9 119.3 [ 63%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/paddleocr.cpp.o
+#9 119.5 [ 63%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/pixtral.cpp.o
+#9 120.6 [ 64%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/qwen2vl.cpp.o
+#9 120.8 [ 64%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/minimax-m3.cpp.o
+#9 121.2 [ 65%] Building CXX object common/CMakeFiles/llama-common.dir/chat-diff-analyzer.cpp.o
+#9 121.8 [ 65%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/qwen3vl.cpp.o
+#9 121.9 [ 67%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/ling3vl.cpp.o
+#9 122.9 [ 67%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/mimovl.cpp.o
+#9 123.0 [ 68%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/qwen3a.cpp.o
+#9 124.1 [ 68%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/mimo-audio.cpp.o
+#9 124.1 [ 68%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/qwen3tts-spkenc.cpp.o
+#9 125.3 [ 69%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/qwen3tts-gen.cpp.o
+#9 125.4 [ 69%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/pockettts-seanet.cpp.o
+#9 126.8 [ 69%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/pockettts-spkenc.cpp.o
+#9 127.6 [ 70%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/pockettts-gen.cpp.o
+#9 128.0 [ 70%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/step3vl.cpp.o
+#9 128.7 [ 70%] Building CXX object common/CMakeFiles/llama-common.dir/chat-peg-parser.cpp.o
+#9 129.2 [ 72%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/siglip.cpp.o
+#9 129.5 [ 72%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/whisper-enc.cpp.o
+#9 130.4 [ 72%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/deepseekocr.cpp.o
+#9 130.6 [ 73%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/deepseekocr2.cpp.o
+#9 131.6 [ 73%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/mobilenetv5.cpp.o
+#9 131.8 [ 73%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/youtuvl.cpp.o
+#9 132.9 [ 74%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/yasa2.cpp.o
+#9 132.9 [ 74%] Building CXX object tools/mtmd/CMakeFiles/mtmd.dir/models/parakeet.cpp.o
+#9 133.6 [ 74%] Building CXX object common/CMakeFiles/llama-common.dir/chat.cpp.o
+#9 134.0 [ 75%] Building CXX object common/CMakeFiles/llama-common.dir/common.cpp.o
+#9 134.0 [ 75%] Building CXX object common/CMakeFiles/llama-common.dir/console.cpp.o
+#9 134.2 [ 77%] Linking CXX static library libmtmd.a
+#9 134.2 [ 77%] Built target mtmd
+#9 134.2 [ 77%] Building CXX object common/CMakeFiles/llama-common.dir/debug.cpp.o
+#9 135.7 [ 78%] Building CXX object common/CMakeFiles/llama-common.dir/download.cpp.o
+#9 138.9 [ 78%] Building CXX object common/CMakeFiles/llama-common.dir/fit.cpp.o
+#9 140.7 [ 79%] Building CXX object common/CMakeFiles/llama-common.dir/hf-cache.cpp.o
+#9 141.9 [ 79%] Building CXX object common/CMakeFiles/llama-common.dir/imatrix-loader.cpp.o
+#9 142.2 [ 79%] Building CXX object common/CMakeFiles/llama-common.dir/json-schema-to-grammar.cpp.o
+#9 143.5 [ 81%] Building CXX object common/CMakeFiles/llama-common.dir/json-schema.cpp.o
+#9 144.5 [ 81%] Building CXX object common/CMakeFiles/llama-common.dir/json.cpp.o
+#9 145.0 [ 81%] Building CXX object common/CMakeFiles/llama-common.dir/llguidance.cpp.o
+#9 145.7 [ 82%] Building CXX object common/CMakeFiles/llama-common.dir/log.cpp.o
+#9 146.5 [ 82%] Building CXX object common/CMakeFiles/llama-common.dir/ngram-cache.cpp.o
+#9 147.2 [ 83%] Building CXX object common/CMakeFiles/llama-common.dir/ngram-map.cpp.o
+#9 148.1 [ 83%] Building CXX object common/CMakeFiles/llama-common.dir/ngram-mod.cpp.o
+#9 148.4 [ 83%] Building CXX object common/CMakeFiles/llama-common.dir/peg-parser.cpp.o
+#9 148.7 [ 84%] Building CXX object common/CMakeFiles/llama-common.dir/preset.cpp.o
+#9 150.6 [ 84%] Building CXX object common/CMakeFiles/llama-common.dir/reasoning-budget.cpp.o
+#9 151.9 [ 84%] Building CXX object common/CMakeFiles/llama-common.dir/sampling.cpp.o
+#9 152.0 [ 86%] Building CXX object common/CMakeFiles/llama-common.dir/speculative.cpp.o
+#9 155.4 [ 86%] Building CXX object common/CMakeFiles/llama-common.dir/subproc.cpp.o
+#9 155.9 [ 87%] Building CXX object common/CMakeFiles/llama-common.dir/trie.cpp.o
+#9 156.8 [ 87%] Building CXX object common/CMakeFiles/llama-common.dir/unicode.cpp.o
+#9 156.9 [ 87%] Building CXX object common/CMakeFiles/llama-common.dir/jinja/lexer.cpp.o
+#9 157.2 [ 88%] Building CXX object common/CMakeFiles/llama-common.dir/jinja/parser.cpp.o
+#9 158.6 [ 88%] Building CXX object common/CMakeFiles/llama-common.dir/jinja/runtime.cpp.o
+#9 159.1 [ 88%] Building CXX object common/CMakeFiles/llama-common.dir/jinja/value.cpp.o
+#9 160.0 [ 89%] Building CXX object common/CMakeFiles/llama-common.dir/jinja/string.cpp.o
+#9 161.0 [ 89%] Building CXX object common/CMakeFiles/llama-common.dir/jinja/caps.cpp.o
+#9 166.0 [ 91%] Linking CXX static library libllama-common.a
+#9 166.1 [ 91%] Built target llama-common
+#9 166.1 [ 92%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-queue.cpp.o
+#9 166.1 [ 92%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-common.cpp.o
+#9 166.1 [ 92%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-chat.cpp.o
+#9 166.1 [ 92%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-task.cpp.o
+#9 170.9 [ 92%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-decision.cpp.o
+#9 171.5 [ 93%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-context.cpp.o
+#9 173.6 [ 93%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-stream.cpp.o
+#9 175.4 [ 94%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-tools.cpp.o
+#9 178.1 [ 94%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-mcp.cpp.o
+#9 181.2 [ 94%] Building CXX object tools/server/CMakeFiles/server-context.dir/server-schema.cpp.o
+#9 187.7 [ 96%] Linking CXX static library libserver-context.a
+#9 187.8 [ 96%] Built target server-context
+#9 187.8 [ 97%] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-http.cpp.o
+#9 187.8 [ 97%] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-models.cpp.o
+#9 187.8 [ 97%] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server.cpp.o
+#9 198.8 [ 98%] Linking CXX static library libllama-server-impl.a
+#9 198.8 [ 98%] Built target llama-server-impl
+#9 198.8 [100%] Building CXX object tools/server/CMakeFiles/llama-server.dir/main.cpp.o
+#9 198.9 [100%] Linking CXX executable ../../bin/llama-server
+#9 199.2 [100%] Built target llama-server
+#9 DONE 199.3s
+
+#10 [layer 1/2] COPY --from=llama /src/build/bin/llama-server /opt/bolt/bin/llama-server
+#10 DONE 0.0s
+
+#11 [layer 2/2] COPY model_repo/ /opt/model_repo/
+#11 DONE 0.0s
+
+#12 exporting to client tarball
+#12 sending tarball 0.1s done
+#12 DONE 0.1s
+[2/3] appending layer onto nvcr.io/nvidia/tritonserver:26.11-vllm-python-py3 (registry-side)
+2026/12/17 21:30:36 pushed blob: sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+2026/12/17 21:30:37 pushed blob: sha256:e67ad4d41dbef8b602ac5bed6c42c5c43893dc8444dd81d18a4a9cea87e979a2
+2026/12/17 21:30:38 pushed blob: sha256:369979cb6e740f2c1d0e01506b69719c5214148651308675c24546aa9a878a40
+2026/12/17 21:30:39 pushed blob: sha256:62a621e5af80930babcbee230b3db16fd546f9073d9dc1ad3fed985b094868b4
+2026/12/17 21:30:41 pushed blob: sha256:105eadc43e29e0d88e34ef3335dbbf8b41c5078ebbd34a55062054daf5d2dfb0
+2026/12/17 21:30:42 pushed blob: sha256:5429e9dcc7a151778607975a80334c5b0f22d51809ff7be2145c5b7901ffa8b7
+2026/12/17 21:30:43 pushed blob: sha256:7a48b8f0e5c73d0cc2a85b008978396aa19d253dc1b96fdb0b769ee6dcbeca4a
+2026/12/17 21:30:45 pushed blob: sha256:65b6d30f2b30d43b9e8c6305f383a847973d4cd75bfb4948a05dcceab1ab44ea
+2026/12/17 21:30:58 pushed blob: sha256:3efc78835db8186c81ae60e7249e18c6fc84e1073245d519d30ad73b4b24ea25
+2026/12/17 21:30:59 pushed blob: sha256:c94acd978bad05e3be3eeae871a029bb133c8e4707ed2b5ceb71fdc91a38021f
+2026/12/17 21:31:01 pushed blob: sha256:e0c61e2c57408199c099a6b0d0e2e9ea3b7996d843b7ef0bba63d4035b32898e
+2026/12/17 21:31:26 pushed blob: sha256:e4fc77faf38b58bcb3aedb702da6d699867fce1b7b6348a88b8f3a5004deef0d
+2026/12/17 21:31:38 pushed blob: sha256:acf1ceb706ef629d449e8498cc9a6784c5cb3d7a516637ccf04c9bc087f3cdf7
+2026/12/17 21:31:43 pushed blob: sha256:2192d4e85aa6b522b468450375f972e9e3f506ce20d4ae8114f2f210016f7afd
+2026/12/17 21:31:48 pushed blob: sha256:b6800949b6dd061c6677b53ef7e1645286e765ee86f2df0d7b963436b0c466a6
+2026/12/17 21:31:59 pushed blob: sha256:31e808077c537b7426ca87c9d913c76791934455c4c416d691633ee5184ed4a8
+2026/12/17 21:33:06 pushed blob: sha256:4b700a9dce0e157b88e87518a7babea536b39b23a209e14afc0c4eddbd652ab5
+2026/12/17 21:33:07 pushed blob: sha256:fa8155c63657ece729d8e62f7d140b08c6d493f5938c7b9b72d13040eb037715
+2026/12/17 21:33:16 pushed blob: sha256:31352887dc61ef39fa555c9511c1f5e1521480957fc21be42a337bd2818f4dfd
+2026/12/17 21:33:21 pushed blob: sha256:186fe4ccb38297afeaa78c8fcb85cc9befee28b46fbfb51b823af65c5791223a
+2026/12/17 21:33:25 pushed blob: sha256:02eff0ce4e810228765ddfc4b478ffe5b43a02d2f148c9bff0d88db49e77794e
+2026/12/17 21:33:28 pushed blob: sha256:b044932a59d52a9ccc2d91a463f5c497f1001e0bb51d3bd0fc1093fa76992fbb
+2026/12/17 21:33:47 pushed blob: sha256:f1ee728bd37b53695b3dcf519648807f2628a0b243a9c688e773a32b769f2db8
+2026/12/17 21:33:48 pushed blob: sha256:1104e3cb496849aed12e15ee80fc94fa3ec739ef0e2fa4d3b18271f9812806a4
+2026/12/17 21:35:04 pushed blob: sha256:c202758ba7bf2ad4f026012d5094d042d8c12cb32bf4180874a49da57f1afe02
+2026/12/17 21:35:05 pushed blob: sha256:708fca1cff12eeee89a7d8d223639da4ba289583823a7ffe22549db8272fe85a
+2026/12/17 21:35:09 pushed blob: sha256:b9f382a1df618595331c0adf9d8d4676d280167b9361ef6f2308c7adb8e537fd
+2026/12/17 21:35:11 pushed blob: sha256:c7ed788f6750bf07dacc163f258fb0805da21faa87eb8a6a6370ffd0f909475f
+2026/12/17 21:35:51 pushed blob: sha256:c3065e4e8a5a7813ee88beaa22e2b35eefde0bfbf3019f4a469831a0b88e058f
+2026/12/17 21:35:53 pushed blob: sha256:3312a8379280df65968aa40f8a2d27ae1c97a7c85a4aed4b31315543e8b6f95f
+2026/12/17 21:35:54 pushed blob: sha256:fb161a4d97a3afbd3b47c97f83779f5151dddee58e18b9b600dce50b9b28619d
+2026/12/17 21:35:57 pushed blob: sha256:8b49784fc7fd8c4e410f9ec5350c906460b66e3efafeb85ffe40ad01ec62c0ef
+2026/12/17 21:36:02 pushed blob: sha256:065d73cb6d8af09f6d54fa7873cf1e37ba37a5c75ffa5ae241e90b371b6c57af
+2026/12/17 21:36:03 pushed blob: sha256:02ddbe78fdeabf561925c896da406b28a79308c042dd7aa86051f0a7201eca42
+2026/12/17 21:36:05 pushed blob: sha256:ccefc3c7c35c5eb6eb79ee7bf2f5415db77c91c4b41b4dbc0cfb204956a8fce8
+2026/12/17 21:36:24 pushed blob: sha256:8e7c503e98fdc175b16e34f16de8a02c8556253e835d3ac2a6afa09c4a97d4ab
+2026/12/17 21:36:45 pushed blob: sha256:e914160ccbc154277995151d05e7d18f922ee8b6ae15f4a60c0a289a8817d639
+2026/12/17 21:36:47 pushed blob: sha256:ff42bddd428860405fcffddc829f9426110afecfb0f562b8699cb88d948e407f
+2026/12/17 21:37:19 pushed blob: sha256:2e6a5220b77eba6060a57797d80b58d4a31afe702b3ef9736a96a549f2991160
+2026/12/17 21:37:20 pushed blob: sha256:477c0f95c19e622833d6ca77b162479c084579fe0b3ef12e7d8f205e1393189b
+2026/12/17 21:37:23 pushed blob: sha256:fa48600d00ff3f0f0b7df0dac6500bf30cfc7d0dc13e845e4f86abde60e6928b
+2026/12/17 21:40:35 pushed blob: sha256:772fa6172feef3045b979aa9307ce749ce46c9027ee2ce2fd6e7ea4981d423e0
+2026/12/17 21:40:38 pushed blob: sha256:5a4a98ac16ac7921964c0d61f4584d651de8b71e41c9a0834a248239e7c09193
+2026/12/17 21:41:23 pushed blob: sha256:c95b1eb30117015a5fa7bb6353b7f2d3840a04547364cf1ab8f00cdb94daa15d
+2026/12/17 21:41:54 pushed blob: sha256:e9fa348628103f97957f3a21d6c8bd480062a45c9bbdad435fbed5bc8077a69e
+2026/12/17 21:41:57 pushed blob: sha256:cbc6334b87d6ed3bb127c8ea4fb782fe1e932ccc492d5d410c9817c85773c704
+2026/12/17 21:41:57 pushed blob: sha256:89b7fbfcf760c8acfa428e54c8f529141052577c08863f68ef6f1a7c74cab8d0
+2026/12/17 21:41:57 pushed blob: sha256:85adf348ba4dfb08d4c35b51219664e3f166e9fea365e914da931e5f245933e4
+2026/12/17 21:42:11 pushed blob: sha256:90ebbcb4dfbc39b4d7870384007af7d55fdc350fdb0e969035291c4280990946
+2026/12/17 21:43:04 pushed blob: sha256:7658dc83b1f0cfbb6914c845608ebda9fdfcd011bc39a1e64f7dc19739d8b8ee
+2026/12/17 21:48:25 pushed blob: sha256:3616a1b89edad5f9cace688f9fe1d8098facafa8e0927e3a7ec841b634024559
+2026/12/17 21:48:25 localhost:5001/bolt-triton:26.11-b11459: digest: sha256:da171d820e0dfc3bbf86d154a08ebe8d7cedb684b69648638dfc35f823c35154 size: 10356
+localhost:5001/bolt-triton@sha256:da171d820e0dfc3bbf86d154a08ebe8d7cedb684b69648638dfc35f823c35154
+[3/3] digest:
+sha256:da171d820e0dfc3bbf86d154a08ebe8d7cedb684b69648638dfc35f823c35154

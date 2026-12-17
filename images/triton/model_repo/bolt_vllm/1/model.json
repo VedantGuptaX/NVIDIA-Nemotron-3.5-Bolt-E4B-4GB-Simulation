@@ -1,0 +1,8 @@
+{
+  "model": "/mnt/models/Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf",
+  "tokenizer": "/mnt/models/hf",
+  "hf_config_path": "/mnt/models/hf",
+  "gpu_memory_utilization": 0.85,
+  "max_model_len": 8192,
+  "enforce_eager": true
+}

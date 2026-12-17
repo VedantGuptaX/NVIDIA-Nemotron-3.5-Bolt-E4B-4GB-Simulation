@@ -1,0 +1,103 @@
+W1217 16:40:46.884268 1 pinned_memory_manager.cc:273] "Unable to allocate pinned system memory, pinned memory pool will not be available: CUDA driver version is insufficient for CUDA runtime version"
+I1217 16:40:46.884319 1 cuda_memory_manager.cc:117] "CUDA memory pool disabled"
+E1217 16:40:46.884403 1 server.cc:248] "CudaDriverHelper has not been initialized."
+I1217 16:40:46.885471 1 model_lifecycle.cc:478] "loading: bolt_vllm:1"
+W1217 16:40:56.758000 27 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1217 16:40:56.758000 27 torch/_library/opaque_object.py:294] register_opaque_type is deprecated, use register_custom_class instead
+W1217 16:40:56.759000 27 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1217 16:41:03.548000 27 torch/utils/cpp_extension.py:183] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+I1217 16:41:07.870045 1 python_be.cc:2550] "TRITONBACKEND_ModelInstanceInitialize: bolt_vllm_0_0 (MODEL device 0)"
+W1217 16:41:11.529000 59 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1217 16:41:11.530000 59 torch/_library/opaque_object.py:294] register_opaque_type is deprecated, use register_custom_class instead
+W1217 16:41:11.530000 59 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1217 16:41:15.775000 59 torch/utils/cpp_extension.py:183] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+E1217 16:41:16.400969 1 model.py:247] "[vllm] Failed to start engine: NoneType: None\n"
+I1217 16:41:16.401042 1 pb_stub.cc:389] "Failed to initialize Python stub: RuntimeError: Device string must not be empty\n\nAt:\n  /usr/local/lib/python3.12/dist-packages/vllm/config/device.py(77): __post_init__\n  /usr/local/lib/python3.12/dist-packages/pydantic/_internal/_dataclasses.py(121): __init__\n  /usr/local/lib/python3.12/dist-packages/vllm/engine/arg_utils.py(2267): create_engine_config\n  /opt/tritonserver/backends/vllm/utils/vllm_backend_utils.py(128): build_async_engine_client_from_engine_args\n  /usr/lib/python3.12/contextlib.py(211): __aenter__\n  /opt/tritonserver/backends/vllm/model.py(301): _run_llm_engine\n  /usr/lib/python3.12/asyncio/events.py(103): _run\n  /usr/lib/python3.12/asyncio/base_events.py(1988): _run_once\n  /usr/lib/python3.12/asyncio/base_events.py(649): run_forever\n  /usr/lib/python3.12/asyncio/base_events.py(687): run_until_complete\n  /usr/lib/python3.12/asyncio/runners.py(126): run\n  /usr/lib/python3.12/asyncio/runners.py(193): run\n  /usr/lib/python3.12/threading.py(1014): run\n  /usr/lib/python3.12/threading.py(1077): _bootstrap_inner\n  /usr/lib/python3.12/threading.py(1030): _bootstrap\n"
+I1217 16:41:18.430960 1 model_lifecycle.cc:794] "failed to load 'bolt_vllm'"
+E1217 16:41:18.430870 1 backend_model.cc:719] "ERROR: Failed to create instance: RuntimeError: Device string must not be empty\n\nAt:\n  /usr/local/lib/python3.12/dist-packages/vllm/config/device.py(77): __post_init__\n  /usr/local/lib/python3.12/dist-packages/pydantic/_internal/_dataclasses.py(121): __init__\n  /usr/local/lib/python3.12/dist-packages/vllm/engine/arg_utils.py(2267): create_engine_config\n  /opt/tritonserver/backends/vllm/utils/vllm_backend_utils.py(128): build_async_engine_client_from_engine_args\n  /usr/lib/python3.12/contextlib.py(211): __aenter__\n  /opt/tritonserver/backends/vllm/model.py(301): _run_llm_engine\n  /usr/lib/python3.12/asyncio/events.py(103): _run\n  /usr/lib/python3.12/asyncio/base_events.py(1988): _run_once\n  /usr/lib/python3.12/asyncio/base_events.py(649): run_forever\n  /usr/lib/python3.12/asyncio/base_events.py(687): run_until_complete\n  /usr/lib/python3.12/asyncio/runners.py(126): run\n  /usr/lib/python3.12/asyncio/runners.py(193): run\n  /usr/lib/python3.12/threading.py(1014): run\n  /usr/lib/python3.12/threading.py(1077): _bootstrap_inner\n  /usr/lib/python3.12/threading.py(1030): _bootstrap\n"
+E1217 16:41:18.430939 1 model_lifecycle.cc:659] "failed to load 'bolt_vllm' version 1: Internal: RuntimeError: Device string must not be empty\n\nAt:\n  /usr/local/lib/python3.12/dist-packages/vllm/config/device.py(77): __post_init__\n  /usr/local/lib/python3.12/dist-packages/pydantic/_internal/_dataclasses.py(121): __init__\n  /usr/local/lib/python3.12/dist-packages/vllm/engine/arg_utils.py(2267): create_engine_config\n  /opt/tritonserver/backends/vllm/utils/vllm_backend_utils.py(128): build_async_engine_client_from_engine_args\n  /usr/lib/python3.12/contextlib.py(211): __aenter__\n  /opt/tritonserver/backends/vllm/model.py(301): _run_llm_engine\n  /usr/lib/python3.12/asyncio/events.py(103): _run\n  /usr/lib/python3.12/asyncio/base_events.py(1988): _run_once\n  /usr/lib/python3.12/asyncio/base_events.py(649): run_forever\n  /usr/lib/python3.12/asyncio/base_events.py(687): run_until_complete\n  /usr/lib/python3.12/asyncio/runners.py(126): run\n  /usr/lib/python3.12/asyncio/runners.py(193): run\n  /usr/lib/python3.12/threading.py(1014): run\n  /usr/lib/python3.12/threading.py(1077): _bootstrap_inner\n  /usr/lib/python3.12/threading.py(1030): _bootstrap\n"
+I1217 16:41:18.431054 1 server.cc:640] 
++------------------+------+
+| Repository Agent | Path |
++------------------+------+
++------------------+------+
+
+I1217 16:41:18.431081 1 server.cc:667] 
++---------+-------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Backend | Path                                                  | Config                                                                                                                                                        |
++---------+-------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| python  | /opt/tritonserver/backends/python/libtriton_python.so | {"cmdline":{"auto-complete-config":"true","backend-directory":"/opt/tritonserver/backends","min-compute-capability":"6.000000","default-max-batch-size":"4"}} |
+| vllm    | /opt/tritonserver/backends/vllm/model.py              | {"cmdline":{"auto-complete-config":"true","backend-directory":"/opt/tritonserver/backends","min-compute-capability":"6.000000","default-max-batch-size":"4"}} |
++---------+-------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+I1217 16:41:18.431112 1 server.cc:710] 
++-----------+---------+----------------------------------------------------------------------------------------------------------------+
+| Model     | Version | Status                                                                                                         |
++-----------+---------+----------------------------------------------------------------------------------------------------------------+
+| bolt_vllm | 1       | UNAVAILABLE: Internal: RuntimeError: Device string must not be empty                                           |
+|           |         |                                                                                                                |
+|           |         | At:                                                                                                            |
+|           |         |   /usr/local/lib/python3.12/dist-packages/vllm/config/device.py(77): __post_init__                             |
+|           |         |   /usr/local/lib/python3.12/dist-packages/pydantic/_internal/_dataclasses.py(121): __init__                    |
+|           |         |   /usr/local/lib/python3.12/dist-packages/vllm/engine/arg_utils.py(2267): create_engine_config                 |
+|           |         |   /opt/tritonserver/backends/vllm/utils/vllm_backend_utils.py(128): build_async_engine_client_from_engine_args |
+|           |         |   /usr/lib/python3.12/contextlib.py(211): __aenter__                                                           |
+|           |         |   /opt/tritonserver/backends/vllm/model.py(301): _run_llm_engine                                               |
+|           |         |   /usr/lib/python3.12/asyncio/events.py(103): _run                                                             |
+|           |         |   /usr/lib/python3.12/asyncio/base_events.py(1988): _run_once                                                  |
+|           |         |   /usr/lib/python3.12/asyncio/base_events.py(649): run_forever                                                 |
+|           |         |   /usr/lib/python3.12/asyncio/base_events.py(687): run_until_complete                                          |
+|           |         |   /usr/lib/python3.12/asyncio/runners.py(126): run                                                             |
+|           |         |   /usr/lib/python3.12/asyncio/runners.py(193): run                                                             |
+|           |         |   /usr/lib/python3.12/threading.py(1014): run                                                                  |
+|           |         |   /usr/lib/python3.12/threading.py(1077): _bootstrap_inner                                                     |
+|           |         |   /usr/lib/python3.12/threading.py(1030): _bootstrap                                                           |
++-----------+---------+----------------------------------------------------------------------------------------------------------------+
+
+W1217 16:41:18.435295 1 metrics.cc:873] "Cannot get CUDA device count, GPU metrics will not be available"
+I1217 16:41:18.435425 1 metrics.cc:782] "Collecting CPU metrics"
+I1217 16:41:18.435493 1 tritonserver.cc:2665] 
++----------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Option                           | Value                                                                                                                                                                                                           |
++----------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| server_id                        | triton                                                                                                                                                                                                          |
+| server_version                   | 2.75.0                                                                                                                                                                                                          |
+| server_extensions                | classification sequence model_repository model_repository(unload_dependents) schedule_policy model_configuration system_shared_memory cuda_shared_memory binary_tensor_data parameters statistics trace logging |
+| model_repository_path[0]         | /opt/model_repo                                                                                                                                                                                                 |
+| model_control_mode               | MODE_EXPLICIT                                                                                                                                                                                                   |
+| startup_models_0                 | bolt_vllm                                                                                                                                                                                                       |
+| strict_model_config              | 0                                                                                                                                                                                                               |
+| model_config_name                |                                                                                                                                                                                                                 |
+| rate_limit                       | OFF                                                                                                                                                                                                             |
+| pinned_memory_pool_byte_size     | 268435456                                                                                                                                                                                                       |
+| min_supported_compute_capability | 6.0                                                                                                                                                                                                             |
+| strict_readiness                 | 1                                                                                                                                                                                                               |
+| exit_timeout                     | 5                                                                                                                                                                                                               |
+| cache_enabled                    | 0                                                                                                                                                                                                               |
++----------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+I1217 16:41:18.435531 1 server.cc:312] "Waiting for in-flight requests to complete."
+I1217 16:41:18.435536 1 server.cc:328] "Timeout 5: Found 0 model versions that have in-flight inferences"
+I1217 16:41:18.435569 1 server.cc:343] "All models are stopped, unloading models"
+I1217 16:41:18.435573 1 server.cc:352] "Timeout 5: Found 0 live models and 0 in-flight non-inference requests"
+error: creating server: Invalid argument - load failed for model 'bolt_vllm': version 1 is at UNAVAILABLE state: Internal: RuntimeError: Device string must not be empty
+
+At:
+  /usr/local/lib/python3.12/dist-packages/vllm/config/device.py(77): __post_init__
+  /usr/local/lib/python3.12/dist-packages/pydantic/_internal/_dataclasses.py(121): __init__
+  /usr/local/lib/python3.12/dist-packages/vllm/engine/arg_utils.py(2267): create_engine_config
+  /opt/tritonserver/backends/vllm/utils/vllm_backend_utils.py(128): build_async_engine_client_from_engine_args
+  /usr/lib/python3.12/contextlib.py(211): __aenter__
+  /opt/tritonserver/backends/vllm/model.py(301): _run_llm_engine
+  /usr/lib/python3.12/asyncio/events.py(103): _run
+  /usr/lib/python3.12/asyncio/base_events.py(1988): _run_once
+  /usr/lib/python3.12/asyncio/base_events.py(649): run_forever
+  /usr/lib/python3.12/asyncio/base_events.py(687): run_until_complete
+  /usr/lib/python3.12/asyncio/runners.py(126): run
+  /usr/lib/python3.12/asyncio/runners.py(193): run
+  /usr/lib/python3.12/threading.py(1014): run
+  /usr/lib/python3.12/threading.py(1077): _bootstrap_inner
+  /usr/lib/python3.12/threading.py(1030): _bootstrap
+;
+
+W1217 16:41:19.435781 1 metrics.cc:277] "Unable to destroy DCGM group: Setting not configured"

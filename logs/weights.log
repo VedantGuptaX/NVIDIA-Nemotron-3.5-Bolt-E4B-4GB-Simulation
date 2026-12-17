@@ -1,0 +1,9 @@
+upload nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB@f42033d1:Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf -> s3://models/nemotron-3.5-bolt-e4b-4gb/f42033d1f1cbbb6c01610ee05d33644e7a611f49/Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf (6.18 GB)
+["nemotron-3.5-bolt-e4b-4gb/f42033d1f1cbbb6c01610ee05d33644e7a611f49/Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf"]
+bf16 rev 45cdd367821cb229f1484dfa665954f738f710dc
+upload nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16@45cdd367:config.json -> s3://models/nemotron-3.5-bolt-e4b-4gb/f42033d1f1cbbb6c01610ee05d33644e7a611f49/hf/config.json (0.00 GB)
+upload nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16@45cdd367:generation_config.json -> s3://models/nemotron-3.5-bolt-e4b-4gb/f42033d1f1cbbb6c01610ee05d33644e7a611f49/hf/generation_config.json (0.00 GB)
+upload nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16@45cdd367:tokenizer.json -> s3://models/nemotron-3.5-bolt-e4b-4gb/f42033d1f1cbbb6c01610ee05d33644e7a611f49/hf/tokenizer.json (0.03 GB)
+upload nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16@45cdd367:tokenizer_config.json -> s3://models/nemotron-3.5-bolt-e4b-4gb/f42033d1f1cbbb6c01610ee05d33644e7a611f49/hf/tokenizer_config.json (0.00 GB)
+upload nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16@45cdd367:chat_template.jinja -> s3://models/nemotron-3.5-bolt-e4b-4gb/f42033d1f1cbbb6c01610ee05d33644e7a611f49/hf/chat_template.jinja (0.00 GB)
+["nemotron-3.5-bolt-e4b-4gb/f42033d1f1cbbb6c01610ee05d33644e7a611f49/hf/config.json", "nemotron-3.5-bolt-e4b-4gb/f42033d1f1cbbb6c01610ee05d33644e7a611f49/hf/generation_config.json", "nemotron-3.5-bolt-e4b-4gb/f42033d1f1cbbb6c01610ee05d33644e7a611f49/hf/tokenizer.json", "nemotron-3.5-bolt-e4b-4gb/f42033d1f1cbbb6c01610ee05d33644e7a611f49/hf/tokenizer_config.json", "nemotron-3.5-bolt-e4b-4gb/f42033d1f1cbbb6c01610ee05d33644e7a611f49/hf/chat_template.jinja"]

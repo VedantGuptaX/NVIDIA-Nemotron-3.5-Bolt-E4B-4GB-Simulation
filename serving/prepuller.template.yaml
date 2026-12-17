@@ -1,0 +1,14 @@
+# DaemonSet that pre-pulls the (28 GB) signed Triton image onto GPU nodes so serving pods start fast.
+apiVersion: apps/v1
+kind: DaemonSet
+metadata: { name: triton-prepuller, namespace: models }
+spec:
+  selector: { matchLabels: { app: triton-prepuller } }
+  template:
+    metadata: { labels: { app: triton-prepuller } }
+    spec:
+      nodeSelector: { role: gpu }
+      initContainers:
+        - { name: pull, image: "${IMAGE}", command: [/bin/true] }
+      containers:
+        - { name: pause, image: registry.k8s.io/pause:3.10, resources: { requests: { cpu: 1m, memory: 1Mi } } }

@@ -1,0 +1,64 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: chat-ui, namespace: models }
+data:
+  index.html: |
+    <!doctype html><html lang="en"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>Nemotron 3.5 Bolt</title>
+    <style>
+      :root{color-scheme:light dark;--bg:#fff;--fg:#1a1a1a;--me:#2b6cb0;--bot:#eef1f4;--bd:#d7dce1}
+      @media(prefers-color-scheme:dark){:root{--bg:#111;--fg:#eee;--bot:#222;--bd:#333}}
+      *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh}
+      header{padding:10px 14px;border-bottom:1px solid var(--bd);font-weight:600}header small{font-weight:400;opacity:.6;margin-left:6px}
+      #log{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+      .m{max-width:86%;padding:9px 12px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word}
+      .me{align-self:flex-end;background:var(--me);color:#fff}.bot{align-self:flex-start;background:var(--bot)}
+      form{display:flex;gap:8px;padding:10px;padding-bottom:max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--bd)}
+      input{flex:1;font:inherit;padding:11px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--fg)}
+      button{font:inherit;padding:0 16px;border-radius:12px;border:0;background:var(--me);color:#fff}button:disabled{opacity:.5}
+    </style></head><body>
+    <header>Nemotron 3.5 Bolt E4B<small>Triton · KServe · kind</small></header>
+    <div id="log"></div>
+    <form id="f"><input id="q" placeholder="Ask something…" autocomplete="off" enterkeyhint="send"><button id="b">Send</button></form>
+    <script>
+    const log=document.getElementById('log'),q=document.getElementById('q'),b=document.getElementById('b');
+    function add(c,t){const d=document.createElement('div');d.className='m '+c;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+    document.getElementById('f').onsubmit=async e=>{
+      e.preventDefault();const text=q.value.trim();if(!text)return;q.value='';b.disabled=true;add('me',text);
+      const out=add('bot','…');let got=false;
+      try{
+        const r=await fetch('/v2/models/bolt/generate_stream',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({text_input:text,parameters:{max_tokens:400,stream:true}})});
+        if(!r.ok)throw new Error(r.status+' '+await r.text());
+        const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
+        for(;;){const {done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});
+          let i;while((i=buf.indexOf('\n\n'))>=0){const ev=buf.slice(0,i);buf=buf.slice(i+2);
+            const l=ev.split('\n').find(x=>x.startsWith('data:'));if(!l)continue;
+            const j=JSON.parse(l.slice(5));if(j.text_output){if(!got){out.textContent='';got=true}out.textContent+=j.text_output;log.scrollTop=log.scrollHeight}}}
+      }catch(err){out.textContent='error: '+err.message}
+      b.disabled=false;q.focus()};
+    </script></body></html>
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: chat-ui, namespace: models }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: chat-ui } }
+  template:
+    metadata: { labels: { app: chat-ui } }
+    spec:
+      nodeSelector: { role: platform }
+      containers:
+        - name: nginx
+          image: nginx:alpine
+          ports: [{ containerPort: 80 }]
+          resources: { requests: { cpu: 10m, memory: 16Mi }, limits: { memory: 64Mi } }
+          volumeMounts: [{ name: html, mountPath: /usr/share/nginx/html }]
+      volumes: [{ name: html, configMap: { name: chat-ui } }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: chat-ui, namespace: models }
+spec: { selector: { app: chat-ui }, ports: [{ port: 80 }] }

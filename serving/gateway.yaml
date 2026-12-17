@@ -1,0 +1,18 @@
+apiVersion: networking.istio.io/v1
+kind: Gateway
+metadata: { name: bolt-gw, namespace: models }
+spec:
+  selector: { app: istio-ingress }
+  servers: [{ port: { number: 80, name: http, protocol: HTTP }, hosts: ["*"] }]
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata: { name: bolt, namespace: models }
+spec:
+  hosts: ["*"]
+  gateways: [bolt-gw]
+  http:
+    - match: [{ uri: { prefix: /v2/ } }]
+      route: [{ destination: { host: bolt-cpu-predictor.models.svc.cluster.local, port: { number: 80 } } }]
+      timeout: 600s
+    - route: [{ destination: { host: chat-ui.models.svc.cluster.local, port: { number: 80 } } }]

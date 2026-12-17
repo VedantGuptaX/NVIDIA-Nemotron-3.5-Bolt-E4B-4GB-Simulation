@@ -1,0 +1,13 @@
+### nodes (allocatable GPUs)
+NAME                  GPU      PRODUCT                                        VRAM_MiB
+mlops-control-plane   <none>   <none>                                         <none>
+mlops-worker          2        NVIDIA-RTX-PRO-6000-Blackwell-Server-Edition   98304
+mlops-worker2         <none>   <none>                                         <none>
+
+### mlops-worker allocated
+  nvidia.com/gpu     2             2
+
+### probe pods
+gpu-probe-a Running mlops-worker
+gpu-probe-b Pending <none>
+  Warning  FailedScheduling  8s    default-scheduler  0/3 nodes are available: 1 node(s) had untolerated taint(s), 2 Insufficient nvidia.com/gpu. preemption: 0/3 nodes are available: 1 No preemption v
